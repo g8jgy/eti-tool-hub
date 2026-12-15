@@ -1,0 +1,290 @@
+/*
+  ETI Tool Hub: one stylesheet for every page.
+
+  Brand colors and the typeface live in :root.
+  Layout is flexbox and auto-fit grid only, so pages reflow to phone width
+  without media queries. Each class below is used by name in the HTML.
+*/
+
+:root {
+  --font: Barlow, 'Segoe UI', system-ui, sans-serif;
+  --ink: #14213D;
+  --navy: #0B3D91;
+  --navy-dark: #072B66;
+  --sun: #F5A100;
+  --line: #D9DFEA;
+  --muted: #4F5B74;
+  --ground: #F4F6FA;
+  --tint: #E8EEF9;
+  --on-navy: #DCE6F7;
+  --night: #101C4E;
+  --field-line: #7A869F;
+}
+
+/* ---------- Base ---------- */
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--ground);
+  text-wrap: pretty;
+}
+
+/* :where() keeps these at zero specificity, so any class color wins. */
+:where(a) { color: var(--navy); }
+:where(a:hover) { color: var(--navy-dark); }
+
+[hidden] { display: none !important; }
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 10;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: var(--navy);
+  font-weight: 700;
+}
+.skip-link:focus { left: 8px; }
+
+/* ---------- Page frame ---------- */
+
+.wrap { max-width: 1160px; margin: 0 auto; }
+
+/* Dark strip that stands in for the intranet's own breadcrumb. */
+.strip { background: var(--ink); color: #FFFFFF; }
+.strip-inner { padding: 8px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; line-height: 18px; }
+
+/* White band: used by the header and by each page's title area. */
+.band { background: #FFFFFF; border-bottom: 1px solid var(--line); }
+
+.header-inner { padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; }
+.brand { display: flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: var(--ink); }
+.brand-name { font-weight: 700; font-size: 21px; line-height: 1.15; }
+.brand-sub { font-size: 13px; line-height: 1.3; color: var(--muted); }
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.nav-link { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 44px; padding: 0 14px; border-radius: 8px; font-size: 16px; font-weight: 600; text-decoration: none; background: #FFFFFF; color: var(--ink); }
+.nav-link-current { background: var(--tint); color: var(--navy); }
+
+.footer { margin-top: 72px; border-top: 1px solid var(--line); }
+.footer-inner { padding: 28px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.footer-title { font-weight: 700; color: var(--ink); }
+.footer-note { max-width: 460px; }
+
+/* ---------- Sections ---------- */
+
+.section { padding: 48px 32px 0; }
+.section-first { padding: 40px 32px 0; }
+.section-intro { padding: 36px 32px 0; }
+.section-notice { padding: 28px 32px 0; }
+.section-feature { padding: 56px 32px 0; }
+.section-lg { padding: 64px 32px 0; }
+.section-stack { display: flex; flex-direction: column; gap: 18px; }
+.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+.row-top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+
+/* Title area at the top of every page except the front door. */
+.title-inner { padding: 24px 32px 32px; display: flex; flex-direction: column; gap: 12px; }
+.breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.breadcrumb-link { display: inline-flex; align-items: center; min-height: 44px; }
+.title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+
+/* ---------- Type ---------- */
+
+.h1 { margin: 0; font-weight: 700; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; }
+.h2 { margin: 0; font-weight: 700; font-size: 28px; line-height: 1.2; color: var(--ink); }
+.h2-card { margin: 0; font-weight: 700; font-size: 22px; line-height: 1.2; }
+.h3 { margin: 0; font-weight: 700; font-size: 20px; line-height: 1.3; color: var(--ink); }
+.lede { margin: 0; max-width: 760px; font-size: 19px; line-height: 1.5; color: var(--muted); }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.5; }
+.lead-text { font-size: 18px; font-weight: 600; line-height: 1.35; }
+.note { font-size: 15px; color: var(--muted); }
+.fineprint { font-size: 14px; color: var(--muted); }
+.caption { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.subnote { font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+/* Yellow bracket text: a fact an owner still has to supply. */
+.placeholder { padding: 1px 6px; border-radius: 4px; background: #FFE08A; color: #5A3A00; font-weight: 600; font-size: 0.93em; }
+
+/* ---------- Front door ---------- */
+
+.hero { background: var(--navy); color: #FFFFFF; }
+.hero-inner { padding: 56px 32px; display: flex; flex-direction: column; gap: 32px; }
+.hero-title { margin: 0; font-weight: 700; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.08; }
+.hero-lede { margin: 0; max-width: 720px; font-size: 19px; line-height: 1.5; color: var(--on-navy); }
+
+/* Wrapping row of need cards or tool tiles. The last item is double width. */
+.tile-row { display: flex; flex-wrap: wrap; gap: 16px; }
+
+.need { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; box-sizing: border-box; flex: 1 1 250px; min-height: 148px; padding: 20px; border-radius: 12px; text-decoration: none; background: #FFFFFF; color: var(--ink); }
+.need-ask { flex: 2 1 516px; background: var(--sun); }
+.arrow-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 17px; }
+.split { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+
+.feature { display: flex; flex-wrap: wrap; overflow: hidden; }
+.feature-media { flex: 1 1 480px; min-width: 0; display: flex; align-items: center; background: var(--night); }
+.feature-body { flex: 1 1 360px; min-width: 0; box-sizing: border-box; padding: 36px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; }
+.feature-title { margin: 0; font-weight: 700; font-size: 34px; line-height: 1.15; }
+.badge-new { padding: 3px 10px; border-radius: 999px; background: var(--sun); color: var(--ink); font-size: 13px; font-weight: 700; line-height: 18px; }
+.button-row { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+
+/* ---------- Cards ---------- */
+
+.card { box-sizing: border-box; border: 1px solid var(--line); border-radius: 12px; background: #FFFFFF; }
+.card-fact { padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+.card-step { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.card-body { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.card-row { padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.card-list { overflow: hidden; }
+.contact-card { flex: 1 1 300px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.form-card { flex: 2 1 520px; min-width: 0; padding: 32px; }
+.table-scroll { overflow-x: auto; }
+
+.cta-card { padding: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.cta-navy { box-sizing: border-box; border-radius: 12px; background: var(--navy); color: #FFFFFF; }
+.cta-title { margin: 0; font-weight: 700; font-size: 26px; line-height: 1.2; }
+.cta-text { margin: 0 0 10px; color: var(--muted); }
+
+/* Tool tile on the front door. */
+.tile { display: flex; flex-direction: column; gap: 10px; flex: 1 1 250px; min-height: 190px; padding: 20px; color: var(--ink); text-decoration: none; }
+.tile-guide { flex: 2 1 516px; border: 1px solid var(--navy); background: var(--tint); }
+.tile-name { font-weight: 700; font-size: 22px; line-height: 1.2; }
+.tile-text { font-size: 16px; line-height: 1.45; color: var(--muted); }
+.tile-owner { margin-top: auto; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.tile-more { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 15px; color: var(--navy); }
+.more-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; }
+
+/* ---------- Status chips ---------- */
+
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; line-height: 18px; white-space: nowrap; }
+.chip-live { background: #DDF0E4; color: #0F5132; }
+.chip-soon { background: #FFEFCC; color: #6B4300; }
+.chip-idle { background: #E6EAF2; color: #3D4860; }
+.chip-info { background: var(--tint); color: var(--navy); }
+.dot-ring { stroke-width: 2; }
+.dot-dashed { stroke-width: 1.5; stroke-dasharray: 2 2; }
+.status-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+
+/* ---------- Buttons ---------- */
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 48px; padding: 10px 20px; border-radius: 8px; font-family: var(--font); font-size: 16px; font-weight: 700; line-height: 1.25; text-decoration: none; }
+.btn-primary { border: 1px solid var(--navy); background: var(--navy); color: #FFFFFF; }
+.btn-secondary { border: 1px solid var(--navy); background: #FFFFFF; color: var(--navy); }
+.btn-sun { border: 1px solid var(--sun); background: var(--sun); color: var(--ink); }
+.btn-nav { min-height: 44px; margin-left: 8px; }
+.btn-action { cursor: pointer; }
+
+/* ---------- Lists and rows ---------- */
+
+.list-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 16px 20px; }
+.list-row-divided { border-top: 1px solid var(--line); }
+.row-main { display: flex; align-items: flex-start; gap: 12px; flex: 1 1 320px; min-width: 0; }
+.row-text { flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; }
+.plain-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.icon-row { display: flex; align-items: flex-start; gap: 10px; }
+.step-row { display: flex; align-items: flex-start; gap: 12px; }
+.step-num { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 999px; background: var(--navy); color: #FFFFFF; font-weight: 700; font-size: 17px; }
+.step-num-sm { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: 999px; background: var(--navy); color: #FFFFFF; font-weight: 700; font-size: 15px; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { padding: 6px 12px; border-radius: 999px; background: var(--tint); color: var(--navy); font-size: 15px; font-weight: 600; }
+.pill-draft { padding: 5px 12px; border: 1px dashed var(--field-line); background: #FFFFFF; color: #3D4860; }
+.contact-name { font-size: 18px; font-weight: 700; line-height: 1.4; }
+
+/* ---------- Tables ---------- */
+
+.table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+.min-760 { min-width: 760px; }
+.min-800 { min-width: 800px; }
+.min-820 { min-width: 820px; }
+.th { padding: 12px 18px; text-align: left; vertical-align: bottom; background: var(--tint); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.5; color: var(--ink); }
+.cell { padding: 16px 18px; vertical-align: top; border-top: 1px solid var(--line); }
+.w-18 { width: 18%; }
+.w-22 { width: 22%; }
+.w-26 { width: 26%; }
+.w-30 { width: 30%; }
+.w-34 { width: 34%; }
+.w-36 { width: 36%; }
+
+/* ---------- Callouts ---------- */
+
+.callout { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 20px; box-sizing: border-box; padding: 24px; border-radius: 12px; background: var(--tint); }
+.callout-body { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.notice { display: flex; align-items: flex-start; gap: 14px; padding: 18px 20px; border-radius: 12px; background: #FFEFCC; color: #4A2F00; }
+.ask-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; box-sizing: border-box; padding: 28px 32px; border-radius: 12px; background: var(--navy); color: #FFFFFF; }
+.ask-band-body { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.ask-band-title { margin: 0; font-weight: 700; font-size: 24px; line-height: 1.25; color: #FFFFFF; }
+
+/* ---------- Video ---------- */
+
+.video-col { flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--night); }
+.video-rounded { border-radius: 12px; }
+
+/* Dashed box where a tool's intro video will go once it is made. */
+.video-placeholder { box-sizing: border-box; aspect-ratio: 16 / 9; padding: 24px; border: 2px dashed #9AA6BE; border-radius: 12px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+
+.video-card { display: flex; flex-direction: column; overflow: hidden; color: var(--ink); text-decoration: none; }
+.video-card-body { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; }
+.thumb { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--night); }
+.cover { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.play-badge { position: absolute; left: 12px; bottom: 12px; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; background: #FFFFFF; }
+.duration { position: absolute; right: 12px; bottom: 12px; padding: 2px 8px; border-radius: 6px; background: var(--ink); color: #FFFFFF; font-size: 13px; font-weight: 700; line-height: 18px; }
+.thumb-type { display: flex; flex-direction: column; justify-content: center; gap: 8px; box-sizing: border-box; aspect-ratio: 16 / 9; padding: 24px; background: var(--tint); color: var(--navy); }
+.thumb-title { font-weight: 700; font-size: 24px; line-height: 1.15; }
+.thumb-meta { font-size: 14px; font-weight: 600; line-height: 1.5; }
+
+/* ---------- Forms ---------- */
+
+.field { box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--field-line); border-radius: 8px; background: #FFFFFF; color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.5; }
+.field-area { resize: vertical; }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.sent { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.sent-mark { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 999px; background: #DDF0E4; }
+
+/* ---------- Grids ---------- */
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; }
+.grid-tight { gap: 12px 20px; }
+
+/* ---------- Stacks and small helpers (keep these last) ---------- */
+
+.stack { display: flex; flex-direction: column; }
+.stack-2 { display: flex; flex-direction: column; gap: 2px; }
+.stack-6 { display: flex; flex-direction: column; gap: 6px; }
+.stack-8 { display: flex; flex-direction: column; gap: 8px; }
+.stack-14 { display: flex; flex-direction: column; gap: 14px; }
+.stack-20 { display: flex; flex-direction: column; gap: 20px; }
+.stack-24 { display: flex; flex-direction: column; gap: 24px; }
+
+/* Line icons: inline SVG drawn with a 2px round stroke. */
+.icon { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+.no-shrink { flex-shrink: 0; }
+.block { display: block; }
+.semibold { font-weight: 600; }
+.bold { font-weight: 700; }
+.text-16 { font-size: 16px; }
+.muted { color: var(--muted); }
+.on-navy { color: var(--on-navy); }
+.text-navy { color: var(--navy); }
+.text-white { color: #FFFFFF; }
+.m-0 { margin: 0; }
+.mt-1 { margin-top: 1px; }
+.mt-2 { margin-top: 2px; }
+.mt-3 { margin-top: 3px; }
+.gap-14 { gap: 14px; }
+.gap-20 { gap: 20px; }
+
+/* ---------- Public preview only ---------- */
+
+.strip-tag { margin-left: auto; padding: 1px 10px; border-radius: 999px; background: var(--sun); color: var(--ink); font-weight: 700; }
+/* A still image where the live hub has a video player. */
+.still { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--night); overflow: hidden; }
+.still-note { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); box-sizing: border-box; padding: 4px 10px; border-radius: 6px; background: #FFFFFF; color: var(--ink); font-size: 14px; font-weight: 600; line-height: 20px; }

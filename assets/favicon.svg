@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g fill="#F5A100">
+    <polygon points="45.5,12 54.5,12 54.5,35 50,31 45.5,35"/>
+    <rect x="45.5" y="12" width="9" height="21" transform="rotate(-45 50 55)"/>
+    <rect x="45.5" y="12" width="9" height="21" transform="rotate(45 50 55)"/>
+    <rect x="45.5" y="12" width="9" height="21" transform="rotate(-90 50 55)"/>
+    <rect x="45.5" y="12" width="9" height="21" transform="rotate(90 50 55)"/>
+  </g>
+  <path d="M24 91 V64 L50 35 L76 64 V91 H67 V68 L50 49 L33 68 V82 H46 V71 H60 V91 Z" fill="#0B3D91"/>
+</svg>

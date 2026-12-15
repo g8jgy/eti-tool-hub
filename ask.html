@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ask ETI: ETI Tool Hub</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="strip">
+    <div class="wrap strip-inner">
+      <span>GDI Intranet</span>
+      <span aria-hidden="true">/</span>
+      <span>Tech Tools</span>
+      <span aria-hidden="true">/</span>
+      <span class="bold">ETI Tool Hub</span>
+      <span class="strip-tag">Proof of concept</span>
+    </div>
+  </div>
+  <header class="band">
+    <div class="wrap header-inner">
+      <a href="index.html" class="brand">
+        <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" class="no-shrink">
+          <g fill="#F5A100">
+            <polygon points="45.5,12 54.5,12 54.5,35 50,31 45.5,35"></polygon>
+            <rect x="45.5" y="12" width="9" height="21" transform="rotate(-45 50 55)"></rect>
+            <rect x="45.5" y="12" width="9" height="21" transform="rotate(45 50 55)"></rect>
+            <rect x="45.5" y="12" width="9" height="21" transform="rotate(-90 50 55)"></rect>
+            <rect x="45.5" y="12" width="9" height="21" transform="rotate(90 50 55)"></rect>
+          </g>
+          <path d="M24 91 V64 L50 35 L76 64 V91 H67 V68 L50 49 L33 68 V82 H46 V71 H60 V91 Z" fill="#0B3D91"></path>
+        </svg>
+        <span class="stack">
+          <span class="brand-name">ETI Tool Hub</span>
+          <span class="brand-sub">Enterprise Technology &amp; Intelligence</span>
+        </span>
+      </a>
+      <nav aria-label="Hub sections" class="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="who.html" class="nav-link">Who to go to</a>
+        <a href="ai-guide.html" class="nav-link">Which AI tool?</a>
+        <a href="training.html" class="nav-link">Training</a>
+        <a href="ask.html" class="btn btn-primary btn-nav">Ask ETI</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="band">
+      <div class="wrap title-inner">
+        <nav aria-label="Breadcrumb" class="breadcrumb">
+          <a href="index.html" class="breadcrumb-link">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Ask ETI</span>
+        </nav>
+        <div class="title-row">
+          <h1 class="h1">Ask ETI</h1>
+        </div>
+        <p class="lede">Not sure which tool you need? Tell us what you are trying to do. Your question goes to the owner of the tool that fits.</p>
+      </div>
+    </section>
+    <section class="wrap section-first row-top">
+      <div class="card form-card">
+        <div id="ask-form" class="stack-20">
+          <div class="stack-8">
+            <label for="ask-what" class="semibold">What are you trying to do?</label>
+            <textarea id="ask-what" rows="4" placeholder="Example: I need to see weekly sales by branch." class="field field-area"></textarea>
+          </div>
+          <div class="stack-8">
+            <label for="ask-dept" class="semibold">Your department</label>
+            <input id="ask-dept" type="text" class="field">
+          </div>
+          <div class="stack-8">
+            <label for="ask-brand" class="semibold">Your brand</label>
+            <select id="ask-brand" class="field">
+              <option>Choose a brand</option>
+              <option>Great Day Improvements (corporate)</option>
+              <option>Patio Enclosures</option>
+              <option>Stanek Windows</option>
+              <option>Universal Windows Direct</option>
+              <option>Champion</option>
+              <option>Leafguard</option>
+              <option>Englert</option>
+            </select>
+          </div>
+          <div class="stack-8">
+            <label for="ask-tried" class="semibold">A tool you already tried (optional)</label>
+            <select id="ask-tried" class="field">
+              <option>None yet</option>
+              <option>Lighthouse</option>
+              <option>Smartsheet</option>
+              <option>Lucidchart</option>
+              <option>Copilot</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="ask-send" class="btn btn-primary btn-action">Send to ETI</button>
+            <span class="note">This is a mockup. Nothing is sent.</span>
+          </div>
+        </div>
+        <div id="ask-sent" hidden class="sent">
+          <span aria-hidden="true" class="sent-mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F5132" aria-hidden="true" class="icon"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <h2 class="h2" tabindex="-1">Thanks. Your question is on its way.</h2>
+          <p class="m-0 muted">It goes to the owner of the tool that fits. The target is an answer within two business days (proposed).</p>
+          <div class="button-row">
+            <a href="index.html" class="btn btn-primary">Back to the hub</a>
+            <button type="button" id="ask-again" class="btn btn-secondary btn-action">Ask another question</button>
+          </div>
+        </div>
+      </div>
+      <aside aria-label="What happens next" class="card contact-card">
+        <h2 class="h2-card">What happens next</h2>
+        <ol class="plain-list gap-14">
+          <li class="step-row">
+            <span aria-hidden="true" class="step-num-sm">1</span>
+            <span class="text-16">Your question goes to the owner of the tool that fits.</span>
+          </li>
+          <li class="step-row">
+            <span aria-hidden="true" class="step-num-sm">2</span>
+            <span class="text-16">You get an answer within two business days (proposed target).</span>
+          </li>
+          <li class="step-row">
+            <span aria-hidden="true" class="step-num-sm">3</span>
+            <span class="text-16">Questions that keep coming up become page content.</span>
+          </li>
+        </ol>
+        <p class="fineprint m-0">Something broken? That goes to the ETI Service Desk, not this form.</p>
+      </aside>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="stack-2">
+        <span class="footer-title">ETI Tool Hub</span>
+        <span>Enterprise Technology &amp; Intelligence, Great Day Improvements</span>
+        <span>Hub owner: Portfolio and Delivery (proposed)</span>
+      </div>
+      <div class="footer-note">Proof of concept for review. Contacts, dates and page copy are proposed until each ETI leader confirms them.</div>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>
